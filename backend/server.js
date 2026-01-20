@@ -15,3 +15,10 @@ const PORT = 5000;
 app.listen(PORT, () => {
   console.log("Serveur lancé sur le port " + PORT);
 });
+require("dotenv").config();
+const connectDB = require("./config/db");
+
+connectDB();
+app.use("/api/products", require("./routes/productRoutes"));
+
+
